@@ -1,7 +1,11 @@
 <template>
   <div class="app-shell">
     <Sidebar />
-    <main class="main-content">
+    <main class="main-content dash-main">
+      <!-- Three.js galaxy background -->
+      <ThreeDashBg />
+
+      <div class="dash-body">
       <!-- Header -->
       <div class="page-header">
         <div class="header-row">
@@ -90,6 +94,7 @@
           </div>
         </div>
       </template>
+      </div><!-- /.dash-body -->
     </main>
   </div>
 </template>
@@ -101,6 +106,7 @@ import { Users2, Eye, PlayCircle, BarChart2 } from 'lucide-vue-next'
 import Sidebar from '@/components/layout/Sidebar.vue'
 import StatCard from '@/components/ui/StatCard.vue'
 import SpinnerLoader from '@/components/ui/SpinnerLoader.vue'
+import ThreeDashBg from '@/components/ui/ThreeDashBg.vue'
 import { useAuthStore } from '@/stores/auth'
 import api from '@/composables/useApi'
 import type { Channel } from '@/types'
@@ -135,6 +141,10 @@ onMounted(async () => {
 </script>
 
 <style scoped>
+/* Galaxy background positioning */
+.dash-main { position: relative; overflow: hidden; }
+.dash-body  { position: relative; z-index: 1; }
+
 .mb-24 { margin-bottom: 24px; }
 .header-row { display: flex; align-items: flex-start; justify-content: space-between; }
 .last-sync { font-size: .8125rem; color: var(--text-3); background: var(--bg-hover); padding: 6px 12px; border-radius: 99px; }

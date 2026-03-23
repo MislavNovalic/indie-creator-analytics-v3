@@ -1,6 +1,9 @@
 <template>
   <div class="auth-shell">
-    <!-- Animated background blobs -->
+    <!-- Three.js particle network background -->
+    <ThreeLoginBg />
+
+    <!-- Soft colour blobs layered above canvas -->
     <div class="blob blob-1" />
     <div class="blob blob-2" />
     <div class="blob blob-3" />
@@ -60,6 +63,7 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { Eye, EyeOff } from 'lucide-vue-next'
 import { useAuthStore } from '@/stores/auth'
+import ThreeLoginBg from '@/components/ui/ThreeLoginBg.vue'
 
 const router = useRouter()
 const auth = useAuthStore()
@@ -95,10 +99,10 @@ async function handleLogin() {
   background: var(--bg); position: relative; overflow: hidden; padding: 24px;
 }
 
-/* Animated gradient blobs */
+/* Animated gradient blobs — sit above the Three.js canvas */
 .blob {
   position: absolute; border-radius: 50%; filter: blur(80px); opacity: .35;
-  animation: float-blob 8s ease-in-out infinite;
+  animation: float-blob 8s ease-in-out infinite; z-index: 1;
 }
 .blob-1 { width: 400px; height: 400px; background: #6366f1; top: -100px; left: -100px; animation-delay: 0s; }
 .blob-2 { width: 300px; height: 300px; background: #ec4899; bottom: -80px; right: -60px; animation-delay: -3s; }
@@ -108,7 +112,7 @@ async function handleLogin() {
 .auth-card {
   background: var(--bg-card); border: 1px solid var(--border);
   border-radius: 20px; padding: 40px; width: 100%; max-width: 400px;
-  box-shadow: 0 20px 60px rgba(0,0,0,.12); position: relative; z-index: 1;
+  box-shadow: 0 20px 60px rgba(0,0,0,.12); position: relative; z-index: 2;
 }
 .dark .auth-card { box-shadow: 0 20px 60px rgba(0,0,0,.5); }
 
