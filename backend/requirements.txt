@@ -9,3 +9,4 @@ python-multipart==0.0.18
 pydantic-settings==2.7.0
 pydantic[email]==2.10.3
 email-validator==2.2.0
+anthropic>=0.40.0

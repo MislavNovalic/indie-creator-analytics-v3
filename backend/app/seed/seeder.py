@@ -4,6 +4,7 @@ from sqlalchemy.orm import Session
 from ..models.user import User
 from ..models.channel import Channel, Video
 from ..models.metrics import ChannelMetric, VideoMetric
+from ..models.insights import Goal
 from ..core.security import get_password_hash
 
 CHANNELS = [
@@ -181,6 +182,22 @@ def seed_database(db: Session) -> None:
                     likes=int(v * random.uniform(0.04, 0.09)),
                     comments=int(v * random.uniform(0.005, 0.02)),
                 ))
+
+    # ── Seed default goals for the demo user ─────────────────────────────────
+    first_channel = db.query(Channel).filter(Channel.user_id == user.id).first()
+    default_goals = [
+        Goal(user_id=user.id, channel_id=first_channel.id if first_channel else None,
+             label="100K Subscribers", metric="subscriber_count",
+             target_value=100_000, current_value=47_200, color="#6366f1", eta="Aug 2026"),
+        Goal(user_id=user.id, channel_id=first_channel.id if first_channel else None,
+             label="10M Total Views", metric="total_views",
+             target_value=10_000_000, current_value=3_800_000, color="#10b981", eta="Dec 2026"),
+        Goal(user_id=user.id, channel_id=first_channel.id if first_channel else None,
+             label="200 Videos Published", metric="video_count",
+             target_value=200, current_value=142, color="#f59e0b", eta="May 2026"),
+    ]
+    for g in default_goals:
+        db.add(g)
 
     db.commit()
     print("✅  Seed data loaded — demo@example.com / demo1234")

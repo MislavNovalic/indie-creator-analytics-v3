@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from .database import engine, SessionLocal, Base
-from .models import User, Channel, Video, ChannelMetric, VideoMetric  # noqa: F401 — registers ORM models
+from .models import User, Channel, Video, ChannelMetric, VideoMetric, PlatformConnection, PlatformMetric, Goal  # noqa: F401 — registers ORM models
 from .api.router import api_router
 from .seed.seeder import seed_database
 

@@ -13,15 +13,12 @@
       </router-link>
       <router-link to="/analytics" class="nav-item" active-class="active">
         <TrendingUp :size="18" /> Analytics
-        <span class="phase-badge">P2</span>
       </router-link>
       <router-link to="/connect" class="nav-item" active-class="active">
         <Share2 :size="18" /> Connect
-        <span class="phase-badge">P3</span>
       </router-link>
       <router-link to="/insights" class="nav-item" active-class="active">
         <Sparkles :size="18" /> Insights
-        <span class="phase-badge">P4</span>
       </router-link>
     </nav>
 

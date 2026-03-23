@@ -18,3 +18,5 @@ class User(Base):
     updated_at = Column(DateTime(timezone=True), server_default=func.now(), onupdate=func.now())
 
     channels = relationship("Channel", back_populates="user", cascade="all, delete-orphan")
+    platform_connections = relationship("PlatformConnection", back_populates="user", cascade="all, delete-orphan")
+    goals = relationship("Goal", back_populates="user", cascade="all, delete-orphan")
